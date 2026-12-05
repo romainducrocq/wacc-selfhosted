@@ -74,11 +74,13 @@ The bootstrap compiler can now be used to build the selhosted compiler with `./b
 # for example if bootstrapped with nqcc2
 $ ./build.sh wacc-bootstrap-nqcc2 wacc-executable-1
 ```
-Furthermore, the compiler can rebuild itself multiple times!  
+Furthermore, the compiler can rebuild itself multiple times and reaches a fixed point!  
 ```sh
 # we can repeat this step many times
 $ ./build.sh wacc-executable-1 wacc-executable-2
 $ ./build.sh wacc-executable-2 wacc-executable-3
+$ diff -sq wacc-executable-1 wacc-executable-3
+Files wacc-executable-1 and wacc-executable-3 are identical
 ```
 This has created 3 new executables: `wacc-executable-1`, `wacc-executable-2` and `wacc-executable-3` (and just as before, they should not be run directly). Note that the user program remains _wacc-selfhosted_. By default, the driver consumes the executable that was last created, but it can be changed with `./set-exec.sh <compiler>`.  
 ```sh
@@ -116,6 +118,10 @@ $ ./build.sh wacc-executable-1 wacc-executable-2
 $ ./build.sh wacc-executable-2 wacc-executable-3
 $ ./build.sh wacc-executable-3 wacc-executable-4
 $ ./build.sh wacc-executable-4 wacc-executable-5
+
+# the executables are byte-identical
+$ diff -sq wacc-executable-1 wacc-executable-5
+Files wacc-executable-1 and wacc-executable-5 are identical
 
 # run the full test suite
 $ ./test-suite.sh wacc-executable-5 --chapter 20 --extra-credit
